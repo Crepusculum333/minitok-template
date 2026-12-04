@@ -42,11 +42,21 @@ class NFA:
     accepts: set[int] = field(default_factory=set)
 
     def simulate(self, s: str) -> bool:
-        """True iff this NFA accepts string s (on-the-fly subset simulation
-        with epsilon closures). Must handle epsilon cycles."""
-        # TODO(PART A2/A3): implement
-        raise NotImplementedError("NFA.simulate is not implemented yet")
+        current_states = eps_closure(self, {self.start})
 
+        for char in s:
+            next_states = set()
+
+            for state in current_states:
+                destinations = self.transitions.get(state, {}).get(char, set())
+                next_states.update(destinations)
+
+            current_states = eps_closure(self, next_states)
+
+            if not current_states:
+              return False
+
+        return bool(current_states & self.accepts)
 
 @dataclass
 class DFA:
@@ -71,9 +81,20 @@ class Token:
 
 
 def eps_closure(nfa: NFA, states: set[int]) -> set[int]:
-    """Epsilon closure of a set of NFA states."""
-    # TODO(PART A2/A3): implement
-    raise NotImplementedError("eps_closure is not implemented yet")
+    closure = set(states)
+    stack = list(states)
+
+    while stack:
+        state = stack.pop()
+
+        next_states = nfa.transitions.get(state, {}).get(EPS, set())
+
+        for next_state in next_states:
+            if next_state not in closure:
+                closure.add(next_state)
+                stack.append(next_state)
+
+    return closure
 
 
 def determinize(nfa: NFA, label_of: dict[int, str], priority: list[str]) -> DFA:
