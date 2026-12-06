@@ -23,8 +23,52 @@ from __future__ import annotations
 
 
 def train_bpe(corpus: str, num_merges: int) -> list[tuple[str, str]]:
-    # TODO(BONUS): implement
-    raise NotImplementedError("train_bpe is not implemented yet (bonus)")
+    tokens = list(corpus)
+    merges = []
+
+    for _ in range(num_merges):
+
+        # Count adjacent pairs
+        pair_counts = {}
+
+        for i in range(len(tokens) - 1):
+            pair = (tokens[i], tokens[i + 1])
+            pair_counts[pair] = pair_counts.get(pair, 0) + 1
+
+        # Stop if there are no adjacent pairs
+        if not pair_counts:
+            break
+
+        # Select the most frequent pair
+        # In case of ties, use lexicographic ordering
+        best_pair = min(
+            pair_counts,
+            key=lambda pair: (-pair_counts[pair], pair)
+        )
+
+        # Record the merge rule
+        merges.append(best_pair)
+
+        new_tokens = []
+        i = 0
+
+        while i < len(tokens):
+            if (
+                i < len(tokens) - 1
+                and (tokens[i], tokens[i + 1]) == best_pair
+            ):
+                merged_token = tokens[i] + tokens[i + 1]
+                new_tokens.append(merged_token)
+                i += 2
+
+            else:
+                new_tokens.append(tokens[i])
+                i += 1
+
+        # Update the token sequence
+        tokens = new_tokens
+
+    return merges
 
 
 def encode(text: str, merges: list[tuple[str, str]]) -> list[str]:
