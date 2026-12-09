@@ -10,18 +10,9 @@ if str(ROOT) not in sys.path:
 from minitok.automata import build_token_dfa, scan
 from minitok.spec import load_spec
 
-SAMPLE_CASES = {
-    "Rare words": "imperturbable sanctimonious peradventure promulgate abstruse",
-    "Long identifiers": (
-        "maximumEstimatedPathCost "
-        "extraordinarilyUncharacteristicIdentifier"
-    ),
-    "Numbers": "987654321 3.1415926535 -42 0.000001",
-    "Emoji": "🦉 🕯️ 🖤 😂",
-}
-
 
 def load_tokenizer_bundle(partb_dir: Path = ROOT / "partb"):
+    partb_dir = Path(partb_dir)
     corpus_path = partb_dir / "corpus.txt"
     spec_path = partb_dir / "tokens.json"
 
@@ -35,7 +26,11 @@ def load_tokenizer_bundle(partb_dir: Path = ROOT / "partb"):
     encoding = tiktoken.get_encoding("cl100k_base")
 
     corpus_minitok = scan(dfa, spec, corpus)
-    corpus_tiktoken = encoding.encode(corpus)
+    corpus_tiktoken_ids = encoding.encode(corpus)
+    corpus_tiktoken_pieces = [
+        encoding.decode_single_token_bytes(token_id).decode("utf-8", errors="replace")
+        for token_id in corpus_tiktoken_ids
+    ]
 
     return {
         "corpus": corpus,
@@ -48,40 +43,29 @@ def load_tokenizer_bundle(partb_dir: Path = ROOT / "partb"):
         "dfa": dfa,
         "encoding": encoding,
         "corpus_minitok": corpus_minitok,
-        "corpus_tiktoken": corpus_tiktoken,
+        "corpus_tiktoken_ids": corpus_tiktoken_ids,
+        "corpus_tiktoken_pieces": corpus_tiktoken_pieces,
     }
 
 
-def run_comparison(sample: str, dfa, spec, encoding):
-    minitok_tokens = scan(dfa, spec, sample)
-    token_ids = encoding.encode(sample)
-    token_pieces = [
-        encoding.decode_single_token_bytes(token_id)
-        for token_id in token_ids
-    ]
-    return minitok_tokens, token_ids, token_pieces
-
-
-def compute_text_stats(text: str, minitok_count: int, tiktoken_count: int):
+def compute_corpus_stats(text: str, minitok_count: int, tiktoken_count: int):
     byte_size = len(text.encode("utf-8"))
     char_count = len(text)
     line_count = len(text.splitlines())
-    minitok_chars_per_tok = char_count / max(minitok_count, 1)
-    tiktoken_chars_per_tok = char_count / max(tiktoken_count, 1)
 
     return {
         "bytes": byte_size,
         "chars": char_count,
         "lines": line_count,
-        "minitok_chars_per_tok": minitok_chars_per_tok,
-        "tiktoken_chars_per_tok": tiktoken_chars_per_tok,
+        "minitok_chars_per_tok": char_count / max(minitok_count, 1),
+        "tiktoken_chars_per_tok": char_count / max(tiktoken_count, 1),
     }
 
 
 def launch_streamlit_app(app_filename: str = "summary.py") -> None:
     app_path = Path(__file__).resolve().with_name(app_filename)
     cmd = [sys.executable, "-m", "streamlit", "run", str(app_path)]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd)
 
 
 if __name__ == "__main__":

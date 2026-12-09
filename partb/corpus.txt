@@ -27,8 +27,7 @@ Once upon a midnight dreary, while I pondered, weak and weary,
 While I nodded, nearly napping, suddenly there came a tapping,
 
 maximumEstimatedPathCost
-smallskullbigheartlovesskellyiesandbatsandbooksandfoodandgraduation
-987654321
+smallskullbigheartlovesskellyiesandbatsandbooksandfoodandgraduation987654321
 3.1415926535
 -42
 0.000001
