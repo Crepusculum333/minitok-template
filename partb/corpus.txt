@@ -1,0 +1,35 @@
+import java.util.*;
+class AStarSearch {
+    static class Node {
+        int id;
+        double pathCost, heuristic;
+        Node parent;
+        Node(int id, double g, double h, Node p) {
+            this.id = id; pathCost = g; heuristic = h; parent = p;
+        }
+        double estimatedTotalCost() { return pathCost + heuristic; }
+    }
+    static Node findBest(List<Node> frontier) {
+        return frontier.stream()
+            .min(Comparator.comparingDouble(Node::estimatedTotalCost))
+            .orElse(null);
+    }
+    static double calculatePathCost(Node current, double edgeCost) {
+        return current.pathCost + edgeCost;
+    }
+}
+
+The young intellectual spoke with an almost imperturbable confidence, declaring that religion ought not merely to console the people, but to govern the very foundations of the state. He argued that Christianity, if its moral principles were taken seriously, should become the conscience of legislation, the measure of justice, and the arbiter of public conduct. His father listened with a peculiar mixture of fascination and apprehension. Was this genuine faith, or merely another species of intellectual vanity? The young man had once professed himself an atheist, yet now he spoke as though he had discovered an immutable prescription for humanity. His eloquence was formidable, but his reasoning contained a paradox: could a doctrine founded upon humility become an instrument of political dominion? And should the government enforce virtue, or would such compulsion merely produce sanctimonious hypocrites?
+
+Quoth the old gentleman, "Nay, my son, thou speakest as though mankind were a mathematical contrivance, susceptible to perfect regulation. Yet men are capricious creatures, possessed of contradictory appetites, peculiar convictions, and an astonishing capacity for self-deception. A magistrate may promulgate a thousand statutes, but can he legislate compassion? Peradventure, the greatest calamity would arise not from the absence of religion in government, but from the presumption that any mortal institution could embody divine righteousness without corruption. Consider the quack who sells certainty to the credulous, the demagogue who mistakes obedience for devotion, and the scholar whose abstruse arguments conceal a rather ordinary appetite for power. Henceforth, let us distinguish between moral conviction and political authority." 🕯️
+
+Once upon a midnight dreary, while I pondered, weak and weary,
+While I nodded, nearly napping, suddenly there came a tapping,
+
+maximumEstimatedPathCost
+smallskullbigheartlovesskellyiesandbatsandbooksandfoodandgraduation
+987654321
+3.1415926535
+-42
+0.000001
+🧠 💜 🌈 💀 🦋 🫀 🧠

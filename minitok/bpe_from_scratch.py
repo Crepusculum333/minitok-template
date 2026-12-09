@@ -72,10 +72,25 @@ def train_bpe(corpus: str, num_merges: int) -> list[tuple[str, str]]:
 
 
 def encode(text: str, merges: list[tuple[str, str]]) -> list[str]:
-    # TODO(BONUS): implement
-    raise NotImplementedError("encode is not implemented yet (bonus)")
-
-
+    tokens = list(text)
+ 
+    for merge in merges:
+        new_tokens = []
+        i = 0
+ 
+        while i < len(tokens):
+ 
+            if i < len(tokens) - 1 and (tokens[i], tokens[i + 1]) == merge:
+                new_tokens.append(tokens[i] + tokens[i + 1])
+                i += 2
+ 
+            else:
+                new_tokens.append(tokens[i])
+                i += 1
+ 
+        tokens = new_tokens
+ 
+    return tokens
+ 
 def decode(tokens: list[str]) -> str:
-    # TODO(BONUS): implement
-    raise NotImplementedError("decode is not implemented yet (bonus)")
+    return "".join(tokens)
