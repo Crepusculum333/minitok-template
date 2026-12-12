@@ -125,6 +125,9 @@ Partial bonus is not awarded; the gate is all-or-nothing.
   Undisclosed/out-of-bounds use = misconduct. You may be asked to explain any
   part of your code in a short viva.
 
+## Tools used
+ChatGPT was used to clarify theoretical concepts, review existing implementations, assist with debugging, and improve the interpretation and presentation of experimental results. It was also used to polish the language and structure of the report, refine project documentation, and assist with Git and GitHub commands.
+
 ## Submission requirements
 1. **Fork + repo link:** fork created, **repo link on Blackboard**, and CI has
    run at least once (even if red).
